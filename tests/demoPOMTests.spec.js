@@ -13,6 +13,10 @@ test.beforeEach(async ({ page }) => {
   await login.launchUrl(loginTestData.url);
 });
 
+test.afterEach(async ({ page }) => {
+  await page.close();
+});
+
 test('test invalid login', async ({ page }) => {
   const login = new LoginPage(page);
 
@@ -87,5 +91,23 @@ test('test checkout flow', async ({ page }) => {
   await reviewOrder.isOrderCompleteTextVisible();
   await reviewOrder.isBackToProductsButtonVisible();
 
+  // Open new tab or window 
+  const [newPage] = await Promise.all([
+    context.waitForEvent('page'),
+    page.click('[locator]')
+  ])
 
+  await newPage.waitForLoadState();
+  await newPage.screenshot({ path: 'screenshot.png' });
+
+
+  // switch between 2 tabs 
+  const pages = context.pages();
+  await pages[0].bringToFront();
+  await pages[1].bringToFront();
+
+  // handle alert
+  page.on('dialog', async dialog => {
+    await dialog.accept();
+  });
 });

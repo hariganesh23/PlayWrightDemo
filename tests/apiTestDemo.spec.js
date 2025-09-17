@@ -1,9 +1,14 @@
 import { test, expect } from '@playwright/test';
 
 test('API Test Demo', async ({ request }) => {
-    const response = await request.get('https://reqres.in/api/users?page=2');
+    const response = await request.get('https://reqres.in/api/users?page=2', {
+        headers: {
+            'x-api-key': 'reqres-free-v1'
+        }
+    });
     expect(response.status()).toBe(200);
     const data = await response.json();
+    console.log(data);
     expect(data).toBeInstanceOf(Object);
     expect(data.page).toBe(2);
 });

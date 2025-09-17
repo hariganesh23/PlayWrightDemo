@@ -17,7 +17,7 @@ test('test invalid login', async ({ page }) => {
   await page.locator('[data-test="password"]').fill('test');
   await page.locator('[data-test="login-button"]').click();
   await expect(page.locator('[data-test="error"]')).toBeVisible();
-  
+
 });
 
 test('test checkout flow', async ({ page }) => {
